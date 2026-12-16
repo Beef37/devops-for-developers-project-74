@@ -1,3 +1,5 @@
+[![CI](https://github.com/Beef37/devops-for-developers-project-74/actions/workflows/push.yml/badge.svg)](https://github.com/Beef37/devops-for-developers-project-74/actions/workflows/push.yml)
+
 # Упаковка в Docker Compose
 
 [![hexlet-check](https://github.com/Beef37/devops-for-developers-project-74/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Beef37/devops-for-developers-project-74/actions)
