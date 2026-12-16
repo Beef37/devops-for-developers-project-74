@@ -1,0 +1,7 @@
+services:
+  app:
+    image: romandizendorf/devops-for-developers-project-74:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    command: make test
