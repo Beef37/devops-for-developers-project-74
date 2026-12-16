@@ -1,21 +1,24 @@
 compose-build:
 	docker compose build
 
-compose-setup:
+compose-setup: prepare-env
 	docker compose run --rm app make setup
 
-compose-up:
+compose-up: prepare-env
 	docker compose up
 
 compose-down:
 	docker compose down
 
-compose-test:
-	docker compose -f docker-compose.yml up --abort-on-container-exit --exit-code-from app
+compose-test: ci
 
-.PHONY: compose-build compose-setup compose-up compose-down compose-test
+prepare-env:
+	cp -n .env.example .env
 
-ci:
-	docker compose -f docker-compose.yml up --build --abort-on-container-exit --exit-code-from app
+ci: prepare-env
+	docker compose -p blog-test -f docker-compose.yml up --build --abort-on-container-exit --exit-code-from app; \
+	status=$$?; \
+	docker compose -p blog-test -f docker-compose.yml down -v; \
+	exit $$status
 
-.PHONY: ci
+.PHONY: compose-build compose-setup compose-up compose-down compose-test prepare-env ci
