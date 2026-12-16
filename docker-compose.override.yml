@@ -1,10 +1,25 @@
 services:
   app:
+    image: devops-for-developers-project-74:dev
     build:
       context: .
       dockerfile: Dockerfile
     volumes:
       - ./app:/app
     command: make dev
+
+  caddy:
+    image: caddy:2
     ports:
-      - "8080:8080"
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./services/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:
